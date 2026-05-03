@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#3d2b1f">
+<title>Wood Movement — Portland, ME</title>
+<style>
+  :root {
+    --brown-dark: #3d2b1f;
+    --brown-mid: #6b4226;
+    --brown-light: #a0622a;
+    --tan: #d4a96a;
+    --cream: #f5edd8;
+    --cream-dark: #ede0c4;
+    --text: #2a1a0e;
+    --text-muted: #6b5040;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  header {
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 16px 20px 12px;
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  header p {
+    font-size: 0.78rem;
+    color: var(--tan);
+    margin-top: 2px;
+  }
+
+  nav {
+    display: flex;
+    background: var(--brown-mid);
+    border-bottom: 2px solid var(--tan);
+  }
+
+  nav button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--tan);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 11px 8px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  nav button.active {
+    background: var(--cream);
+    color: var(--brown-dark);
+  }
+
+  .tab { display: none; padding: 16px; }
+  .tab.active { display: block; }
+
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-dark);
+  }
+
+  .card h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    margin-top: 12px;
+  }
+
+  label:first-of-type { margin-top: 0; }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--cream);
+    color: var(--text);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--brown-light);
+  }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--brown-light);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  .sawn-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .sawn-group label {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .sawn-group input[type="radio"] { display: none; }
+
+  .sawn-group .sawn-btn {
+    display: block;
+    text-align: center;
+    padding: 9px 4px;
+    border-radius: 8px;
+    border: 1.5px solid var(--cream-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--cream);
+    transition: all 0.15s;
+  }
+
+  .sawn-group input[type="radio"]:checked + .sawn-btn {
+    background: var(--brown-dark);
+    color: var(--cream);
+    border-color: var(--brown-dark);
+  }
+
+  .result-box {
+    background: var(--brown-dark);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    color: var(--cream);
+  }
+
+  .result-box .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--tan);
+    margin-bottom: 4px;
+  }
+
+  .result-box .value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .result-box .sub {
+    font-size: 0.8rem;
+    color: var(--tan);
+    margin-top: 3px;
+  }
+
+  .result-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .result-mini {
+    background: white;
+    border-radius: var(--radius);
+    padding: 12px;
+    border: 1px solid var(--cream-dark);
+    box-shadow: var(--shadow);
+  }
+
+  .result-mini .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .result-mini .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+  }
+
+  table.monthly {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  table.monthly th {
+    text-align: left;
+    padding: 6px 8px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border-bottom: 1.5px solid var(--cream-dark);
+  }
+
+  table.monthly td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text);
+  }
+
+  table.monthly tr.peak td { font-weight: 700; color: var(--brown-mid); }
+  table.monthly tr.low td { color: var(--text-muted); }
+
+  .bar-wrap {
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 3px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--brown-light);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  /* Mixed numbers tab */
+  .mn-input-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .mn-input-row span {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brown-mid);
+  }
+
+  .mn-input-row input {
+    text-align: center;
+    padding: 10px 6px;
+  }
+
+  .mn-op-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mn-op-row button {
+    padding: 10px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 8px;
+    background: var(--cream);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mn-op-row button.active {
+    background: var(--brown-dark);
+    color: var(--cream);
+    border-color: var(--brown-dark);
+  }
+
+  .mn-result {
+    background: var(--brown-dark);
+    border-radius: var(--radius);
+    padding: 16px;
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .mn-result .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--tan);
+    margin-bottom: 8px;
+  }
+
+  .mn-result .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .mn-result .decimal {
+    font-size: 0.85rem;
+    color: var(--tan);
+    margin-top: 4px;
+  }
+
+  .mn-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mn-field-group { }
+  .mn-field-group .field-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .mn-fraction {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .mn-fraction span {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--brown-mid);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Wood Movement Calculator</h1>
+  <p>Portland, ME · USDA Wood Handbook</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('movement')">Movement</button>
+  <button onclick="showTab('fractions')">Fractions</button>
+</nav>
+
+<!-- MOVEMENT TAB -->
+<div id="tab-movement" class="tab active">
+
+  <div class="card" style="margin-top:16px">
+    <h2>Board</h2>
+
+    <label>Species</label>
+    <div class="select-wrap">
+      <select id="species" onchange="calculate()">
+        <option value="">— select species —</option>
+        <optgroup label="Hardwoods">
+          <option value="0.00151,0.00256">Alder, red</option>
+          <option value="0.00205,0.00376">Apple</option>
+          <option value="0.00172,0.00274">Ash, black</option>
+          <option value="0.00169,0.00274">Ash, green</option>
+          <option value="0.00141,0.00285">Ash, Oregon</option>
+          <option value="0.00126,0.00219">Ash, pumpkin</option>
+          <option value="0.00169,0.00274">Ash, white</option>
+          <option value="0.00119,0.00234">Aspen, quaking</option>
+          <option value="0.00230,0.00330">Basswood, American</option>
+          <option value="0.00190,0.00431">Beech, American</option>
+          <option value="0.00219,0.00304">Birch, paper</option>
+          <option value="0.00162,0.00327">Birch, river</option>
+          <option value="0.00256,0.00338">Birch, sweet</option>
+          <option value="0.00256,0.00338">Birch, yellow</option>
+          <option value="0.00123,0.00285">Buckeye, yellow</option>
+          <option value="0.00116,0.00223">Butternut</option>
+          <option value="0.00085,0.00169">Catalpa, northern</option>
+          <option value="0.00126,0.00248">Cherry, black</option>
+          <option value="0.00116,0.00234">Chestnut, American</option>
+          <option value="0.00123,0.00304">Cottonwood, black</option>
+          <option value="0.00133,0.00327">Cottonwood, eastern</option>
+          <option value="0.00144,0.00338">Elm, American</option>
+          <option value="0.00183,0.00419">Elm, cedar</option>
+          <option value="0.00165,0.00285">Elm, rock</option>
+          <option value="0.00169,0.00315">Elm, slippery</option>
+          <option value="0.00183,0.00419">Elm, winged</option>
+          <option value="0.00165,0.00315">Hackberry</option>
+          <option value="0.00169,0.00315">Hickory, pecan</option>
+          <option value="0.00259,0.00411">Hickory, true</option>
+          <option value="0.00165,0.00353">Holly, American</option>
+          <option value="0.00144,0.00230">Honeylocust</option>
+          <option value="0.00158,0.00252">Locust, black</option>
+          <option value="0.00194,0.00451">Madrone, Pacific</option>
+          <option value="0.00180,0.00312">Magnolia, cucumbertree</option>
+          <option value="0.00187,0.00230">Magnolia, southern</option>
+          <option value="0.00162,0.00293">Magnolia, sweetbay</option>
+          <option value="0.00126,0.00248">Maple, bigleaf</option>
+          <option value="0.00165,0.00353">Maple, black</option>
+          <option value="0.00137,0.00289">Maple, red</option>
+          <option value="0.00102,0.00252">Maple, silver</option>
+          <option value="0.00165,0.00353">Maple, sugar</option>
+          <option value="0.00123,0.00230">Oak, black</option>
+          <option value="0.00123,0.00230">Oak, red (California)</option>
+          <option value="0.00158,0.00369">Oak, red (commercial)</option>
+          <option value="0.00151,0.00350">Oak, red (water/laurel/willow)</option>
+          <option value="0.00180,0.00365">Oak, white (commercial)</option>
+          <option value="0.00230,0.00338">Oak, white (live)</option>
+          <option value="0.00144,0.00327">Oak, white (Oregon)</option>
+          <option value="0.00183,0.00462">Oak, white (overcup)</option>
+          <option value="0.00278,0.00403">Persimmon, common</option>
+          <option value="0.00137,0.00216">Sassafras</option>
+          <option value="0.00183,0.00365">Sweetgum</option>
+          <option value="0.00172,0.00296">Sycamore, American</option>
+          <option value="0.00169,0.00423">Tanoak</option>
+          <option value="0.00176,0.00308">Tupelo, black</option>
+          <option value="0.00144,0.00267">Tupelo, water</option>
+          <option value="0.00190,0.00274">Walnut, black</option>
+          <option value="0.00112,0.00308">Willow, black</option>
+          <option value="0.00099,0.00319">Willow, Pacific</option>
+          <option value="0.00158,0.00289">Yellow-poplar</option>
+        </optgroup>
+        <optgroup label="Softwoods">
+          <option value="0.00130,0.00216">Baldcypress</option>
+          <option value="0.00099,0.00187">Cedar, Atlantic white</option>
+          <option value="0.00106,0.00162">Cedar, Eastern Red</option>
+          <option value="0.00112,0.00180">Cedar, incense</option>
+          <option value="0.00101,0.00229">Cedar, northern white</option>
+          <option value="0.00158,0.00241">Cedar, Port-Orford</option>
+          <option value="0.00111,0.00234">Cedar, western red</option>
+          <option value="0.00095,0.00208">Cedar, yellow</option>
+          <option value="0.00165,0.00267">Douglas-fir, Coast-type</option>
+          <option value="0.00130,0.00241">Douglas-fir, Interior north</option>
+          <option value="0.00165,0.00263">Douglas-fir, Interior west</option>
+          <option value="0.00099,0.00241">Fir, balsam</option>
+          <option value="0.00155,0.00278">Fir, California red</option>
+          <option value="0.00112,0.00245">Fir, grand</option>
+          <option value="0.00148,0.00293">Fir, noble</option>
+          <option value="0.00151,0.00327">Fir, Pacific silver</option>
+          <option value="0.00088,0.00259">Fir, subalpine</option>
+          <option value="0.00112,0.00245">Fir, white</option>
+          <option value="0.00071,0.00212">Pine, eastern white</option>
+          <option value="0.00126,0.00230">Pine, jack</option>
+          <option value="0.00148,0.00234">Pine, Jeffrey</option>
+          <option value="0.00165,0.00259">Pine, loblolly</option>
+          <option value="0.00148,0.00234">Pine, lodgepole</option>
+          <option value="0.00176,0.00263">Pine, longleaf</option>
+          <option value="0.00165,0.00259">Pine, pond</option>
+          <option value="0.00133,0.00216">Pine, ponderosa</option>
+          <option value="0.00130,0.00252">Pine, red</option>
+          <option value="0.00158,0.00271">Pine, shortleaf</option>
+          <option value="0.00187,0.00267">Pine, slash</option>
+          <option value="0.00099,0.00194">Pine, sugar</option>
+          <option value="0.00144,0.00252">Pine, Virginia</option>
+          <option value="0.00141,0.00259">Pine, western white</option>
+          <option value="0.00120,0.00205">Redwood, old-growth</option>
+          <option value="0.00101,0.00229">Redwood, second-growth</option>
+          <option value="0.00141,0.00237">Spruce, black</option>
+          <option value="0.00130,0.00248">Spruce, Engelmann</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <label>Sawing Method</label>
+    <div class="sawn-group">
+      <label><input type="radio" name="sawn" value="flat" onchange="calculate()"><span class="sawn-btn">Flat</span></label>
+      <label><input type="radio" name="sawn" value="rift" onchange="calculate()" checked><span class="sawn-btn">Rift</span></label>
+      <label><input type="radio" name="sawn" value="qs" onchange="calculate()"><span class="sawn-btn">QS</span></label>
+    </div>
+
+    <label>Board Width (inches)</label>
+    <input type="number" id="width" value="6" min="0.25" step="0.25" onInput="calculate()">
+  </div>
+
+  <div id="results-area" style="display:none">
+    <div class="result-box">
+      <div class="label">Annual Movement Range</div>
+      <div class="value" id="res-range">—</div>
+      <div class="sub" id="res-range-sub"></div>
+    </div>
+
+    <div class="result-row">
+      <div class="result-mini">
+        <div class="label">Driest Month</div>
+        <div class="value" id="res-min">—</div>
+      </div>
+      <div class="result-mini">
+        <div class="label">Wettest Month</div>
+        <div class="value" id="res-max">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Movement by Month</h2>
+      <table class="monthly" id="monthly-table">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>EMC %</th>
+            <th>Δ Width</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="monthly-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- FRACTIONS TAB -->
+<div id="tab-fractions" class="tab">
+
+  <div class="card" style="margin-top:16px">
+    <h2>Mixed Numbers Calculator</h2>
+
+    <div class="mn-fields">
+      <div class="mn-field-group">
+        <span class="field-label">Value A</span>
+        <div class="mn-fraction">
+          <input type="number" id="a-whole" placeholder="0" min="0" oninput="calcFrac()">
+          <input type="number" id="a-num" placeholder="0" min="0" oninput="calcFrac()">
+          <input type="number" id="a-den" placeholder="1" min="1" oninput="calcFrac()">
+        </div>
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;padding-left:2px">whole · num · den</div>
+      </div>
+      <div class="mn-field-group">
+        <span class="field-label">Value B</span>
+        <div class="mn-fraction">
+          <input type="number" id="b-whole" placeholder="0" min="0" oninput="calcFrac()">
+          <input type="number" id="b-num" placeholder="0" min="0" oninput="calcFrac()">
+          <input type="number" id="b-den" placeholder="1" min="1" oninput="calcFrac()">
+        </div>
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;padding-left:2px">whole · num · den</div>
+      </div>
+    </div>
+
+    <div class="mn-op-row">
+      <button id="op-plus" class="active" onclick="setOp('+')">+</button>
+      <button id="op-minus" onclick="setOp('−')">−</button>
+      <button id="op-times" onclick="setOp('×')">×</button>
+      <button id="op-div" onclick="setOp('÷')">÷</button>
+    </div>
+  </div>
+
+  <div class="mn-result">
+    <div class="label">Result</div>
+    <div class="value" id="frac-result">—</div>
+    <div class="decimal" id="frac-decimal"></div>
+  </div>
+
+</div>
+
+<script>
+// ── EMC data: Portland ME, by month index 0–11
+const EMC = [13.1,12.7,12.7,12.1,12.6,13.0,13.0,13.4,13.9,13.8,14.0,13.5];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ── Tab switching
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Movement calculation
+function getCoeff() {
+  const sel = document.getElementById('species').value;
+  if (!sel) return null;
+  const [cr, ct] = sel.split(',').map(Number);
+  const sawn = document.querySelector('input[name="sawn"]:checked').value;
+  if (sawn === 'qs') return cr;
+  if (sawn === 'flat') return ct;
+  return (cr + ct) / 2;
+}
+
+function toFraction(dec) {
+  if (dec < 0.001) return '0"';
+  const whole = Math.floor(dec);
+  const frac = dec - whole;
+  const denoms = [2,4,8,16,32,64];
+  let best = '', bestErr = 999;
+  for (const d of denoms) {
+    const n = Math.round(frac * d);
+    const err = Math.abs(frac - n / d);
+    if (err < bestErr) { bestErr = err; best = { n, d }; }
+  }
+  const g = gcd(best.n, best.d);
+  const n = best.n / g, d = best.d / g;
+  if (n === 0) return whole > 0 ? `${whole}"` : '0"';
+  if (n === d) return `${whole + 1}"`;
+  return whole > 0 ? `${whole} ${n}/${d}"` : `${n}/${d}"`;
+}
+
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+function calculate() {
+  const C = getCoeff();
+  const width = parseFloat(document.getElementById('width').value);
+  const area = document.getElementById('results-area');
+  if (!C || !width || width <= 0) { area.style.display = 'none'; return; }
+  area.style.display = 'block';
+
+  const movements = EMC.map(emc => C * width * emc);
+  const minEMC = Math.min(...EMC), maxEMC = Math.max(...EMC);
+  const movement = C * width * (maxEMC - minEMC);
+  const minIdx = EMC.indexOf(minEMC), maxIdx = EMC.indexOf(maxEMC);
+
+  document.getElementById('res-range').textContent = toFraction(movement);
+  document.getElementById('res-range-sub').textContent =
+    `${MONTHS[minIdx]} (${minEMC}%) → ${MONTHS[maxIdx]} (${maxEMC}%) · ${movement.toFixed(3)}"`;
+  document.getElementById('res-min').textContent = `${MONTHS[minIdx]}, ${minEMC}%`;
+  document.getElementById('res-max').textContent = `${MONTHS[maxIdx]}, ${maxEMC}%`;
+
+  // Relative movements from driest month
+  const baseMovement = movements[minIdx];
+  const maxMovement = movements[maxIdx];
+  const span = maxMovement - baseMovement;
+
+  const tbody = document.getElementById('monthly-body');
+  tbody.innerHTML = '';
+  movements.forEach((mv, i) => {
+    const delta = mv - baseMovement;
+    const pct = span > 0 ? (delta / span) * 100 : 0;
+    const tr = document.createElement('tr');
+    if (i === maxIdx) tr.className = 'peak';
+    else if (i === minIdx) tr.className = 'low';
+    tr.innerHTML = `
+      <td>${MONTHS[i]}</td>
+      <td>${EMC[i]}%</td>
+      <td>${toFraction(delta)} <span style="font-size:0.75rem;color:var(--text-muted)">(${delta.toFixed(3)}")</span></td>
+      <td style="width:60px"><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ── Fractions calculator
+let currentOp = '+';
+
+function setOp(op) {
+  currentOp = op;
+  ['plus','minus','times','div'].forEach(id => document.getElementById('op-'+id).classList.remove('active'));
+  const map = {'+':'plus','−':'minus','×':'times','÷':'div'};
+  document.getElementById('op-' + map[op]).classList.add('active');
+  calcFrac();
+}
+
+function parseMixed(wholeId, numId, denId) {
+  const w = parseInt(document.getElementById(wholeId).value) || 0;
+  const n = parseInt(document.getElementById(numId).value) || 0;
+  const d = parseInt(document.getElementById(denId).value) || 1;
+  if (d === 0) return null;
+  return w + n / d;
+}
+
+function toMixedString(dec) {
+  if (isNaN(dec) || !isFinite(dec)) return 'Error';
+  const neg = dec < 0;
+  dec = Math.abs(dec);
+  const whole = Math.floor(dec);
+  const frac = dec - whole;
+
+  const denoms = [2,4,8,16,32,64];
+  let best = { n:0, d:1 }, bestErr = 999;
+  for (const d of denoms) {
+    const n = Math.round(frac * d);
+    const err = Math.abs(frac - n / d);
+    if (err < bestErr) { bestErr = err; best = { n, d }; }
+  }
+  const g = gcd(best.n, best.d);
+  let n = best.n / g, d = best.d / g;
+  let w = whole;
+  if (n === d) { w += 1; n = 0; d = 1; }
+
+  let str = '';
+  if (w > 0 && n > 0) str = `${w} ${n}/${d}"`;
+  else if (w > 0) str = `${w}"`;
+  else if (n > 0) str = `${n}/${d}"`;
+  else str = '0"';
+
+  return neg ? '−' + str : str;
+}
+
+function calcFrac() {
+  const a = parseMixed('a-whole','a-num','a-den');
+  const b = parseMixed('b-whole','b-num','b-den');
+  if (a === null || b === null) return;
+
+  let result;
+  if (currentOp === '+') result = a + b;
+  else if (currentOp === '−') result = a - b;
+  else if (currentOp === '×') result = a * b;
+  else if (currentOp === '÷') result = b !== 0 ? a / b : NaN;
+
+  document.getElementById('frac-result').textContent = toMixedString(result);
+  document.getElementById('frac-decimal').textContent =
+    isFinite(result) ? `${result.toFixed(4)}"` : '';
+}
+</script>
+</body>
+</html>
