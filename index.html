@@ -17,6 +17,8 @@
     --cream-dark: #ede0c4;
     --text: #2a1a0e;
     --text-muted: #6b5040;
+    --green: #2d7a5a;
+    --amber: #b85c1a;
     --radius: 10px;
     --shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
@@ -28,7 +30,7 @@
     background: var(--cream);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 
   header {
@@ -38,17 +40,8 @@
     padding-top: calc(16px + env(safe-area-inset-top));
   }
 
-  header h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  header p {
-    font-size: 0.78rem;
-    color: var(--tan);
-    margin-top: 2px;
-  }
+  header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.02em; }
+  header p  { font-size: 0.78rem; color: var(--tan); margin-top: 2px; }
 
   nav {
     display: flex;
@@ -61,18 +54,15 @@
     background: none;
     border: none;
     color: var(--tan);
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 11px 8px;
+    padding: 11px 4px;
     cursor: pointer;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     transition: background 0.15s, color 0.15s;
   }
 
-  nav button.active {
-    background: var(--cream);
-    color: var(--brown-dark);
-  }
+  nav button.active { background: var(--cream); color: var(--brown-dark); }
 
   .tab { display: none; padding: 16px; }
   .tab.active { display: block; }
@@ -87,7 +77,7 @@
   }
 
   .card h2 {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-muted);
@@ -106,7 +96,7 @@
 
   label:first-of-type { margin-top: 0; }
 
-  select, input[type="number"], input[type="text"] {
+  select, input[type="number"] {
     width: 100%;
     padding: 10px 12px;
     border: 1.5px solid var(--cream-dark);
@@ -132,42 +122,38 @@
     transform: translateY(-50%);
     color: var(--brown-light);
     pointer-events: none;
-    font-size: 1rem;
   }
 
-  .sawn-group {
+  /* Segmented toggle */
+  .seg-group {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
     margin-top: 4px;
   }
-
-  .sawn-group label {
-    margin: 0;
-    cursor: pointer;
-  }
-
-  .sawn-group input[type="radio"] { display: none; }
-
-  .sawn-group .sawn-btn {
+  .seg-group.c3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-group.c2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-group label { margin: 0; cursor: pointer; }
+  .seg-group input[type="radio"] { display: none; }
+  .seg-btn {
     display: block;
     text-align: center;
     padding: 9px 4px;
     border-radius: 8px;
     border: 1.5px solid var(--cream-dark);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     background: var(--cream);
     transition: all 0.15s;
+    line-height: 1.3;
   }
-
-  .sawn-group input[type="radio"]:checked + .sawn-btn {
+  .seg-group input[type="radio"]:checked + .seg-btn {
     background: var(--brown-dark);
     color: var(--cream);
     border-color: var(--brown-dark);
   }
 
+  /* Result boxes */
   .result-box {
     background: var(--brown-dark);
     border-radius: var(--radius);
@@ -175,33 +161,11 @@
     margin-bottom: 14px;
     color: var(--cream);
   }
+  .result-box .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tan); margin-bottom: 4px; }
+  .result-box .val { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .result-box .sub { font-size: 0.78rem; color: var(--tan); margin-top: 4px; }
 
-  .result-box .label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--tan);
-    margin-bottom: 4px;
-  }
-
-  .result-box .value {
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .result-box .sub {
-    font-size: 0.8rem;
-    color: var(--tan);
-    margin-top: 3px;
-  }
-
-  .result-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
+  .result-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 
   .result-mini {
     background: white;
@@ -210,165 +174,138 @@
     border: 1px solid var(--cream-dark);
     box-shadow: var(--shadow);
   }
+  .result-mini .lbl { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 3px; }
+  .result-mini .val { font-size: 1rem; font-weight: 700; color: var(--brown-dark); }
 
-  .result-mini .label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-muted);
-    margin-bottom: 3px;
-  }
-
-  .result-mini .value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--brown-dark);
-  }
-
-  table.monthly {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
-
+  /* Monthly table */
+  table.monthly { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
   table.monthly th {
     text-align: left;
-    padding: 6px 8px;
-    font-size: 0.7rem;
+    padding: 5px 5px;
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: var(--text-muted);
     border-bottom: 1.5px solid var(--cream-dark);
+    white-space: nowrap;
   }
+  table.monthly td { padding: 6px 5px; border-bottom: 1px solid var(--cream-dark); vertical-align: middle; }
+  table.monthly tr:last-child td { border-bottom: none; }
+  .delta-pos { color: var(--green); font-weight: 600; }
+  .delta-neg { color: var(--amber); font-weight: 600; }
+  .delta-zero { color: var(--text-muted); }
 
-  table.monthly td {
-    padding: 7px 8px;
-    border-bottom: 1px solid var(--cream-dark);
-    color: var(--text);
-  }
+  /* Diverging bar */
+  .divbar { display: flex; height: 7px; width: 64px; }
+  .divbar-neg { width: 50%; display: flex; justify-content: flex-end; align-items: center; border-right: 1px solid var(--cream-dark); }
+  .divbar-pos { width: 50%; display: flex; align-items: center; }
+  .divbar-neg-fill { height: 100%; background: var(--amber); border-radius: 3px 0 0 3px; }
+  .divbar-pos-fill { height: 100%; background: var(--green); border-radius: 0 3px 3px 0; }
 
-  table.monthly tr.peak td { font-weight: 700; color: var(--brown-mid); }
-  table.monthly tr.low td { color: var(--text-muted); }
-
-  .bar-wrap {
-    height: 6px;
-    background: var(--cream-dark);
-    border-radius: 3px;
-    overflow: hidden;
-    margin-top: 3px;
-  }
-
-  .bar-fill {
-    height: 100%;
-    background: var(--brown-light);
-    border-radius: 3px;
-    transition: width 0.3s;
-  }
-
-  /* Mixed numbers tab */
-  .mn-input-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .mn-input-row span {
-    text-align: center;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--brown-mid);
-  }
-
-  .mn-input-row input {
-    text-align: center;
-    padding: 10px 6px;
-  }
-
-  .mn-op-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .mn-op-row button {
+  /* ── Fractions tab ── */
+  .unit-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .unit-toggle button {
     padding: 10px;
     border: 1.5px solid var(--cream-dark);
     border-radius: 8px;
     background: var(--cream);
-    font-size: 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .unit-toggle button.active { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
+
+  .op-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* Stacked fraction input */
+  .mixed-input { display: flex; align-items: center; gap: 10px; }
+  .input-whole { width: 70px !important; text-align: center; padding: 10px 6px !important; }
+  .frac-stack { width: 58px; display: flex; flex-direction: column; align-items: stretch; }
+  .input-frac { width: 100% !important; text-align: center; padding: 5px 4px !important; font-size: 0.92rem !important; }
+  .frac-line { height: 2px; background: var(--brown-mid); border-radius: 1px; margin: 2px 0; }
+  .frac-hint { font-size: 0.67rem; color: var(--text-muted); margin-top: 6px; }
+
+  .op-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .op-buttons button {
+    padding: 11px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 8px;
+    background: var(--cream);
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--text-muted);
     cursor: pointer;
     transition: all 0.15s;
   }
+  .op-buttons button.active { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
 
-  .mn-op-row button.active {
+  .frac-result-box {
+    background: var(--brown-dark);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .frac-result-box .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tan); margin-bottom: 8px; }
+  .frac-result-box .val { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+  .frac-result-box .sub { font-size: 0.82rem; color: var(--tan); margin-top: 6px; }
+
+  .conv-result {
+    background: var(--cream-dark);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    display: none;
+  }
+  .conv-result .lbl { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 4px; }
+  .conv-result .val { font-size: 1.5rem; font-weight: 700; color: var(--brown-dark); }
+  .conv-result .sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── Board Feet tab ── */
+  .thick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .thick-grid label { margin: 0; cursor: pointer; }
+  .thick-grid input[type="radio"] { display: none; }
+  .thick-btn {
+    display: block;
+    text-align: center;
+    padding: 7px 2px;
+    border-radius: 8px;
+    border: 1.5px solid var(--cream-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--cream);
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .thick-grid input[type="radio"]:checked + .thick-btn {
     background: var(--brown-dark);
     color: var(--cream);
     border-color: var(--brown-dark);
   }
 
-  .mn-result {
-    background: var(--brown-dark);
-    border-radius: var(--radius);
-    padding: 16px;
-    color: var(--cream);
-    text-align: center;
-  }
+  .bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .bf-stat { background: white; border-radius: var(--radius); padding: 12px; border: 1px solid var(--cream-dark); box-shadow: var(--shadow); }
+  .bf-stat.full { grid-column: 1 / -1; }
+  .bf-stat .lbl { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 3px; }
+  .bf-stat .val { font-size: 1.3rem; font-weight: 700; color: var(--brown-dark); }
 
-  .mn-result .label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--tan);
-    margin-bottom: 8px;
-  }
-
-  .mn-result .value {
-    font-size: 1.8rem;
-    font-weight: 700;
-  }
-
-  .mn-result .decimal {
-    font-size: 0.85rem;
-    color: var(--tan);
-    margin-top: 4px;
-  }
-
-  .mn-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .mn-field-group { }
-  .mn-field-group .field-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-muted);
-    font-weight: 700;
-    margin-bottom: 6px;
-    display: block;
-  }
-
-  .mn-fraction {
-    display: grid;
-    grid-template-columns: 40px 1fr 1fr;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .mn-fraction span {
-    text-align: center;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--brown-mid);
-  }
+  .note { font-size: 0.67rem; color: var(--text-muted); margin-top: -4px; margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -379,11 +316,12 @@
 </header>
 
 <nav>
-  <button class="active" onclick="showTab('movement')">Movement</button>
-  <button onclick="showTab('fractions')">Fractions</button>
+  <button class="active" onclick="showTab('movement',this)">Movement</button>
+  <button onclick="showTab('fractions',this)">Fractions</button>
+  <button onclick="showTab('boardfeet',this)">Board Feet</button>
 </nav>
 
-<!-- MOVEMENT TAB -->
+<!-- ═══════════════════════════ MOVEMENT TAB ═══════════════════════════ -->
 <div id="tab-movement" class="tab active">
 
   <div class="card" style="margin-top:16px">
@@ -497,242 +435,438 @@
     </div>
 
     <label>Sawing Method</label>
-    <div class="sawn-group">
-      <label><input type="radio" name="sawn" value="flat" onchange="calculate()"><span class="sawn-btn">Flat</span></label>
-      <label><input type="radio" name="sawn" value="rift" onchange="calculate()" checked><span class="sawn-btn">Rift</span></label>
-      <label><input type="radio" name="sawn" value="qs" onchange="calculate()"><span class="sawn-btn">QS</span></label>
+    <div class="seg-group c3">
+      <label><input type="radio" name="sawn" value="flat" onchange="calculate()"><span class="seg-btn">Flat</span></label>
+      <label><input type="radio" name="sawn" value="rift" onchange="calculate()" checked><span class="seg-btn">Rift</span></label>
+      <label><input type="radio" name="sawn" value="qs" onchange="calculate()"><span class="seg-btn">QS</span></label>
     </div>
 
     <label>Board Width (inches)</label>
-    <input type="number" id="width" value="6" min="0.25" step="0.25" onInput="calculate()">
+    <input type="number" id="width" value="6" min="0.25" step="0.25" oninput="calculate()">
   </div>
 
   <div id="results-area" style="display:none">
     <div class="result-box">
-      <div class="label">Annual Movement Range</div>
-      <div class="value" id="res-range">—</div>
+      <div class="lbl">Annual Movement Range</div>
+      <div class="val" id="res-range">—</div>
       <div class="sub" id="res-range-sub"></div>
     </div>
 
     <div class="result-row">
       <div class="result-mini">
-        <div class="label">Driest Month</div>
-        <div class="value" id="res-min">—</div>
+        <div class="lbl">Driest Month</div>
+        <div class="val" id="res-min">—</div>
       </div>
       <div class="result-mini">
-        <div class="label">Wettest Month</div>
-        <div class="value" id="res-max">—</div>
+        <div class="lbl">Wettest Month</div>
+        <div class="val" id="res-max">—</div>
       </div>
     </div>
 
     <div class="card">
       <h2>Movement by Month</h2>
-      <table class="monthly" id="monthly-table">
+      <table class="monthly">
         <thead>
           <tr>
             <th>Month</th>
             <th>EMC %</th>
-            <th>Δ Width</th>
-            <th></th>
+            <th>Δ Width vs. Mean</th>
+            <th style="text-align:center">← dry · wet →</th>
           </tr>
         </thead>
         <tbody id="monthly-body"></tbody>
       </table>
+      <p style="font-size:0.67rem;color:var(--text-muted);margin-top:10px">
+        Δ Width relative to annual mean EMC (13.1%). <span style="color:var(--green);font-weight:600">Green</span> = expanded (wetter than avg). <span style="color:var(--amber);font-weight:600">Amber</span> = contracted (drier than avg).
+      </p>
     </div>
   </div>
 
 </div>
 
-<!-- FRACTIONS TAB -->
+<!-- ═══════════════════════════ FRACTIONS TAB ═══════════════════════════ -->
 <div id="tab-fractions" class="tab">
 
-  <div class="card" style="margin-top:16px">
-    <h2>Mixed Numbers Calculator</h2>
-
-    <div class="mn-fields">
-      <div class="mn-field-group">
-        <span class="field-label">Value A</span>
-        <div class="mn-fraction">
-          <input type="number" id="a-whole" placeholder="0" min="0" oninput="calcFrac()">
-          <input type="number" id="a-num" placeholder="0" min="0" oninput="calcFrac()">
-          <input type="number" id="a-den" placeholder="1" min="1" oninput="calcFrac()">
-        </div>
-        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;padding-left:2px">whole · num · den</div>
-      </div>
-      <div class="mn-field-group">
-        <span class="field-label">Value B</span>
-        <div class="mn-fraction">
-          <input type="number" id="b-whole" placeholder="0" min="0" oninput="calcFrac()">
-          <input type="number" id="b-num" placeholder="0" min="0" oninput="calcFrac()">
-          <input type="number" id="b-den" placeholder="1" min="1" oninput="calcFrac()">
-        </div>
-        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;padding-left:2px">whole · num · den</div>
-      </div>
-    </div>
-
-    <div class="mn-op-row">
-      <button id="op-plus" class="active" onclick="setOp('+')">+</button>
-      <button id="op-minus" onclick="setOp('−')">−</button>
-      <button id="op-times" onclick="setOp('×')">×</button>
-      <button id="op-div" onclick="setOp('÷')">÷</button>
+  <div style="margin-top:16px">
+    <div class="unit-toggle">
+      <button id="btn-imperial" class="active" onclick="setUnit('imperial')">Imperial (in)</button>
+      <button id="btn-metric" onclick="setUnit('metric')">Metric (mm)</button>
     </div>
   </div>
 
-  <div class="mn-result">
-    <div class="label">Result</div>
-    <div class="value" id="frac-result">—</div>
-    <div class="decimal" id="frac-decimal"></div>
+  <div class="card">
+    <h2>Calculator</h2>
+
+    <!-- Imperial: mixed number inputs -->
+    <div id="frac-a-imperial">
+      <div class="op-label">Value A</div>
+      <div class="mixed-input">
+        <input type="number" class="input-whole" id="a-whole" placeholder="0" min="0" oninput="calcFrac()">
+        <div class="frac-stack">
+          <input type="number" class="input-frac" id="a-num" placeholder="0" min="0" oninput="calcFrac()">
+          <div class="frac-line"></div>
+          <input type="number" class="input-frac" id="a-den" placeholder="1" min="1" oninput="calcFrac()">
+        </div>
+      </div>
+      <div class="frac-hint">whole · numerator ÷ denominator</div>
+    </div>
+
+    <!-- Metric: decimal input -->
+    <div id="frac-a-metric" style="display:none">
+      <div class="op-label">Value A (mm)</div>
+      <input type="number" id="a-mm" placeholder="0.0" step="0.1" oninput="calcFrac()">
+    </div>
+
+    <div class="op-buttons">
+      <button id="op-plus"  class="active" onclick="setOp('+')">+</button>
+      <button id="op-minus" onclick="setOp('−')">−</button>
+      <button id="op-times" onclick="setOp('×')">×</button>
+      <button id="op-div"   onclick="setOp('÷')">÷</button>
+    </div>
+
+    <!-- Imperial B -->
+    <div id="frac-b-imperial">
+      <div class="op-label">Value B</div>
+      <div class="mixed-input">
+        <input type="number" class="input-whole" id="b-whole" placeholder="0" min="0" oninput="calcFrac()">
+        <div class="frac-stack">
+          <input type="number" class="input-frac" id="b-num" placeholder="0" min="0" oninput="calcFrac()">
+          <div class="frac-line"></div>
+          <input type="number" class="input-frac" id="b-den" placeholder="1" min="1" oninput="calcFrac()">
+        </div>
+      </div>
+      <div class="frac-hint">whole · numerator ÷ denominator</div>
+    </div>
+
+    <!-- Metric B -->
+    <div id="frac-b-metric" style="display:none">
+      <div class="op-label">Value B (mm)</div>
+      <input type="number" id="b-mm" placeholder="0.0" step="0.1" oninput="calcFrac()">
+    </div>
+  </div>
+
+  <div class="frac-result-box">
+    <div class="lbl">Result</div>
+    <div class="val" id="frac-result">—</div>
+    <div class="sub" id="frac-sub"></div>
+  </div>
+
+  <!-- Decimal → Fraction converter -->
+  <div class="card">
+    <h2 id="conv-title">Decimal → Fraction</h2>
+    <label id="conv-label">Decimal inches</label>
+    <input type="number" id="dec-input" placeholder="e.g. 0.625" step="any" oninput="calcDecToFrac()">
+    <div class="conv-result" id="conv-result">
+      <div class="lbl" id="conv-res-lbl">Nearest 1/64"</div>
+      <div class="val" id="conv-res-val">—</div>
+      <div class="sub" id="conv-res-sub"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════ BOARD FEET TAB ═══════════════════════════ -->
+<div id="tab-boardfeet" class="tab">
+
+  <div class="card" style="margin-top:16px">
+    <h2>Lumber Dimensions</h2>
+
+    <label>Thickness (nominal/rough)</label>
+    <div class="thick-grid">
+      <label><input type="radio" name="thick" value="0.75"   onchange="calcBF()"><span class="thick-btn">3/4"</span></label>
+      <label><input type="radio" name="thick" value="1.0"    onchange="calcBF()" checked><span class="thick-btn">4/4<br><small>(1")</small></span></label>
+      <label><input type="radio" name="thick" value="1.25"   onchange="calcBF()"><span class="thick-btn">5/4<br><small>(1¼")</small></span></label>
+      <label><input type="radio" name="thick" value="1.5"    onchange="calcBF()"><span class="thick-btn">6/4<br><small>(1½")</small></span></label>
+      <label><input type="radio" name="thick" value="2.0"    onchange="calcBF()"><span class="thick-btn">8/4<br><small>(2")</small></span></label>
+      <label><input type="radio" name="thick" value="2.5"    onchange="calcBF()"><span class="thick-btn">10/4<br><small>(2½")</small></span></label>
+      <label><input type="radio" name="thick" value="3.0"    onchange="calcBF()"><span class="thick-btn">12/4<br><small>(3")</small></span></label>
+      <label><input type="radio" name="thick" value="custom" onchange="calcBF()"><span class="thick-btn">Custom</span></label>
+    </div>
+
+    <div id="thick-custom-row" style="display:none;margin-top:10px">
+      <input type="number" id="thick-custom" placeholder="Thickness in inches" min="0.125" step="0.125" oninput="calcBF()">
+    </div>
+
+    <label>Width (inches)</label>
+    <input type="number" id="bf-width" value="6" min="0.5" step="0.25" oninput="calcBF()">
+
+    <label>Length (feet)</label>
+    <input type="number" id="bf-length" value="8" min="0.5" step="0.5" oninput="calcBF()">
+
+    <label>Number of Pieces</label>
+    <input type="number" id="bf-pieces" value="1" min="1" step="1" oninput="calcBF()">
+
+    <label>Price per Board Foot ($) <span style="font-size:0.77rem;font-weight:400">optional</span></label>
+    <input type="number" id="bf-price" placeholder="0.00" min="0" step="0.25" oninput="calcBF()">
+  </div>
+
+  <div id="bf-results" style="display:none">
+    <div class="result-box">
+      <div class="lbl">Total Board Feet</div>
+      <div class="val" id="bf-total">—</div>
+      <div class="sub" id="bf-sub"></div>
+    </div>
+
+    <div class="bf-grid">
+      <div class="bf-stat">
+        <div class="lbl">Per Piece</div>
+        <div class="val" id="bf-per-piece">—</div>
+      </div>
+      <div class="bf-stat">
+        <div class="lbl">Pieces</div>
+        <div class="val" id="bf-pieces-out">—</div>
+      </div>
+      <div class="bf-stat full" id="bf-cost-row" style="display:none">
+        <div class="lbl">Total Cost</div>
+        <div class="val" id="bf-cost">—</div>
+      </div>
+    </div>
+    <p class="note">Board feet uses nominal/rough dimensions. BF = (T × W × L) / 12</p>
   </div>
 
 </div>
 
 <script>
-// ── EMC data: Portland ME, by month index 0–11
-const EMC = [13.1,12.7,12.7,12.1,12.6,13.0,13.0,13.4,13.9,13.8,14.0,13.5];
+// ── Data
+const EMC    = [13.1,12.7,12.7,12.1,12.6,13.0,13.0,13.4,13.9,13.8,14.0,13.5];
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const EMC_MEAN = EMC.reduce((a,b) => a+b, 0) / EMC.length; // 13.067
 
 // ── Tab switching
-function showTab(name) {
+function showTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
-  event.target.classList.add('active');
+  btn.classList.add('active');
 }
 
-// ── Movement calculation
+// ── Shared math helpers
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+function toFraction(dec) {
+  if (Math.abs(dec) < 0.0005) return '0';
+  const neg = dec < 0;
+  dec = Math.abs(dec);
+  const whole = Math.floor(dec);
+  const frac  = dec - whole;
+  const denoms = [2,4,8,16,32,64];
+  let best = {n:0,d:1}, bestErr = 999;
+  for (const d of denoms) {
+    const n = Math.round(frac * d);
+    const err = Math.abs(frac - n/d);
+    if (err < bestErr) { bestErr = err; best = {n,d}; }
+  }
+  const g = gcd(best.n, best.d);
+  let n = best.n/g, d = best.d/g;
+  let w = whole;
+  if (n === d) { w++; n = 0; d = 1; }
+  let str;
+  if (w > 0 && n > 0) str = `${w} ${n}/${d}"`;
+  else if (w > 0)      str = `${w}"`;
+  else if (n > 0)      str = `${n}/${d}"`;
+  else                 str = '0"';
+  return (neg ? '−' : '') + str;
+}
+
+// ═══════════════════════════ MOVEMENT ═══════════════════════════
+
 function getCoeff() {
   const sel = document.getElementById('species').value;
   if (!sel) return null;
   const [cr, ct] = sel.split(',').map(Number);
   const sawn = document.querySelector('input[name="sawn"]:checked').value;
-  if (sawn === 'qs') return cr;
+  if (sawn === 'qs')   return cr;
   if (sawn === 'flat') return ct;
   return (cr + ct) / 2;
 }
 
-function toFraction(dec) {
-  if (dec < 0.001) return '0"';
-  const whole = Math.floor(dec);
-  const frac = dec - whole;
-  const denoms = [2,4,8,16,32,64];
-  let best = '', bestErr = 999;
-  for (const d of denoms) {
-    const n = Math.round(frac * d);
-    const err = Math.abs(frac - n / d);
-    if (err < bestErr) { bestErr = err; best = { n, d }; }
-  }
-  const g = gcd(best.n, best.d);
-  const n = best.n / g, d = best.d / g;
-  if (n === 0) return whole > 0 ? `${whole}"` : '0"';
-  if (n === d) return `${whole + 1}"`;
-  return whole > 0 ? `${whole} ${n}/${d}"` : `${n}/${d}"`;
-}
-
-function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
-
 function calculate() {
-  const C = getCoeff();
+  const C     = getCoeff();
   const width = parseFloat(document.getElementById('width').value);
-  const area = document.getElementById('results-area');
+  const area  = document.getElementById('results-area');
   if (!C || !width || width <= 0) { area.style.display = 'none'; return; }
   area.style.display = 'block';
 
-  const movements = EMC.map(emc => C * width * emc);
   const minEMC = Math.min(...EMC), maxEMC = Math.max(...EMC);
-  const movement = C * width * (maxEMC - minEMC);
   const minIdx = EMC.indexOf(minEMC), maxIdx = EMC.indexOf(maxEMC);
+  const totalMove = C * width * (maxEMC - minEMC);
 
-  document.getElementById('res-range').textContent = toFraction(movement);
+  document.getElementById('res-range').textContent     = toFraction(totalMove);
   document.getElementById('res-range-sub').textContent =
-    `${MONTHS[minIdx]} (${minEMC}%) → ${MONTHS[maxIdx]} (${maxEMC}%) · ${movement.toFixed(3)}"`;
+    `${MONTHS[minIdx]} (${minEMC}%) → ${MONTHS[maxIdx]} (${maxEMC}%) · ${totalMove.toFixed(3)}"`;
   document.getElementById('res-min').textContent = `${MONTHS[minIdx]}, ${minEMC}%`;
   document.getElementById('res-max').textContent = `${MONTHS[maxIdx]}, ${maxEMC}%`;
 
-  // Relative movements from driest month
-  const baseMovement = movements[minIdx];
-  const maxMovement = movements[maxIdx];
-  const span = maxMovement - baseMovement;
+  const maxAbsDev = Math.max(...EMC.map(e => Math.abs(e - EMC_MEAN)));
 
   const tbody = document.getElementById('monthly-body');
   tbody.innerHTML = '';
-  movements.forEach((mv, i) => {
-    const delta = mv - baseMovement;
-    const pct = span > 0 ? (delta / span) * 100 : 0;
+  EMC.forEach((emc, i) => {
+    const dev    = emc - EMC_MEAN;
+    const deltaW = C * width * dev;
+    const isPos  = deltaW >  0.0005;
+    const isNeg  = deltaW < -0.0005;
+    const cls    = isPos ? 'delta-pos' : isNeg ? 'delta-neg' : 'delta-zero';
+
+    let fracStr;
+    if (!isPos && !isNeg) {
+      fracStr = `<span class="delta-zero">≈ 0</span>`;
+    } else {
+      const sign = isPos ? '+' : '−';
+      fracStr = `<span class="${cls}">${sign}${toFraction(Math.abs(deltaW))}</span>
+                 <span style="font-size:0.7rem;color:var(--text-muted);white-space:nowrap">(${deltaW>=0?'+':''}${deltaW.toFixed(3)}")</span>`;
+    }
+
+    const pctNeg = isNeg ? (Math.abs(dev) / maxAbsDev) * 100 : 0;
+    const pctPos = isPos ? (dev / maxAbsDev) * 100 : 0;
+
     const tr = document.createElement('tr');
-    if (i === maxIdx) tr.className = 'peak';
-    else if (i === minIdx) tr.className = 'low';
+    if (i === maxIdx) tr.style.fontWeight = '700';
     tr.innerHTML = `
       <td>${MONTHS[i]}</td>
-      <td>${EMC[i]}%</td>
-      <td>${toFraction(delta)} <span style="font-size:0.75rem;color:var(--text-muted)">(${delta.toFixed(3)}")</span></td>
-      <td style="width:60px"><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>
-    `;
+      <td>${emc}%</td>
+      <td>${fracStr}</td>
+      <td>
+        <div class="divbar">
+          <div class="divbar-neg"><div class="divbar-neg-fill" style="width:${pctNeg}%"></div></div>
+          <div class="divbar-pos"><div class="divbar-pos-fill" style="width:${pctPos}%"></div></div>
+        </div>
+      </td>`;
     tbody.appendChild(tr);
   });
 }
 
-// ── Fractions calculator
-let currentOp = '+';
+// ═══════════════════════════ FRACTIONS ═══════════════════════════
+
+let currentUnit = 'imperial';
+let currentOp   = '+';
+
+function setUnit(unit) {
+  currentUnit = unit;
+  document.getElementById('btn-imperial').classList.toggle('active', unit === 'imperial');
+  document.getElementById('btn-metric').classList.toggle('active', unit === 'metric');
+  const imp = unit === 'imperial';
+  document.getElementById('frac-a-imperial').style.display = imp ? '' : 'none';
+  document.getElementById('frac-b-imperial').style.display = imp ? '' : 'none';
+  document.getElementById('frac-a-metric').style.display   = imp ? 'none' : '';
+  document.getElementById('frac-b-metric').style.display   = imp ? 'none' : '';
+  document.getElementById('conv-title').textContent  = imp ? 'Decimal → Fraction' : 'mm → Fractional Inches';
+  document.getElementById('conv-label').textContent  = imp ? 'Decimal inches' : 'Millimeters';
+  document.getElementById('dec-input').placeholder   = imp ? 'e.g. 0.625' : 'e.g. 15.875';
+  document.getElementById('conv-result').style.display = 'none';
+  calcFrac();
+}
 
 function setOp(op) {
   currentOp = op;
-  ['plus','minus','times','div'].forEach(id => document.getElementById('op-'+id).classList.remove('active'));
   const map = {'+':'plus','−':'minus','×':'times','÷':'div'};
+  ['plus','minus','times','div'].forEach(id => document.getElementById('op-'+id).classList.remove('active'));
   document.getElementById('op-' + map[op]).classList.add('active');
   calcFrac();
 }
 
-function parseMixed(wholeId, numId, denId) {
-  const w = parseInt(document.getElementById(wholeId).value) || 0;
-  const n = parseInt(document.getElementById(numId).value) || 0;
-  const d = parseInt(document.getElementById(denId).value) || 1;
-  if (d === 0) return null;
-  return w + n / d;
+function parseMixed(wId, nId, dId) {
+  const w = parseFloat(document.getElementById(wId).value) || 0;
+  const n = parseFloat(document.getElementById(nId).value) || 0;
+  const d = parseFloat(document.getElementById(dId).value) || 1;
+  return d !== 0 ? w + n/d : null;
 }
 
-function toMixedString(dec) {
-  if (isNaN(dec) || !isFinite(dec)) return 'Error';
-  const neg = dec < 0;
-  dec = Math.abs(dec);
-  const whole = Math.floor(dec);
-  const frac = dec - whole;
-
-  const denoms = [2,4,8,16,32,64];
-  let best = { n:0, d:1 }, bestErr = 999;
-  for (const d of denoms) {
-    const n = Math.round(frac * d);
-    const err = Math.abs(frac - n / d);
-    if (err < bestErr) { bestErr = err; best = { n, d }; }
-  }
-  const g = gcd(best.n, best.d);
-  let n = best.n / g, d = best.d / g;
-  let w = whole;
-  if (n === d) { w += 1; n = 0; d = 1; }
-
-  let str = '';
-  if (w > 0 && n > 0) str = `${w} ${n}/${d}"`;
-  else if (w > 0) str = `${w}"`;
-  else if (n > 0) str = `${n}/${d}"`;
-  else str = '0"';
-
-  return neg ? '−' + str : str;
+function applyOp(a, b) {
+  if (currentOp === '+') return a + b;
+  if (currentOp === '−') return a - b;
+  if (currentOp === '×') return a * b;
+  if (currentOp === '÷') return b !== 0 ? a / b : NaN;
 }
 
 function calcFrac() {
-  const a = parseMixed('a-whole','a-num','a-den');
-  const b = parseMixed('b-whole','b-num','b-den');
-  if (a === null || b === null) return;
+  let a, b, resultEl = document.getElementById('frac-result'), subEl = document.getElementById('frac-sub');
 
-  let result;
-  if (currentOp === '+') result = a + b;
-  else if (currentOp === '−') result = a - b;
-  else if (currentOp === '×') result = a * b;
-  else if (currentOp === '÷') result = b !== 0 ? a / b : NaN;
-
-  document.getElementById('frac-result').textContent = toMixedString(result);
-  document.getElementById('frac-decimal').textContent =
-    isFinite(result) ? `${result.toFixed(4)}"` : '';
+  if (currentUnit === 'imperial') {
+    a = parseMixed('a-whole','a-num','a-den');
+    b = parseMixed('b-whole','b-num','b-den');
+    if (a === null || b === null) return;
+    const res = applyOp(a, b);
+    resultEl.textContent = isFinite(res) ? toFraction(res) : 'Error';
+    subEl.textContent    = isFinite(res) ? `${res.toFixed(5)}"` : '';
+  } else {
+    a = parseFloat(document.getElementById('a-mm').value) || 0;
+    b = parseFloat(document.getElementById('b-mm').value) || 0;
+    const res = applyOp(a, b);
+    resultEl.textContent = isFinite(res) ? `${res.toFixed(2)} mm` : 'Error';
+    subEl.textContent    = isFinite(res) ? `≈ ${toFraction(res / 25.4)} (imperial)` : '';
+  }
 }
+
+function calcDecToFrac() {
+  const raw = document.getElementById('dec-input').value;
+  const dec = parseFloat(raw);
+  const box = document.getElementById('conv-result');
+  if (!raw || isNaN(dec)) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+
+  let decIn, lbl, sub;
+  if (currentUnit === 'metric') {
+    decIn = dec / 25.4;
+    lbl   = `${dec} mm in fractional inches`;
+    sub   = `${decIn.toFixed(5)}"`;
+  } else {
+    decIn = dec;
+    lbl   = 'Nearest 1/64"';
+    sub   = `exact: ${dec}"`;
+  }
+
+  document.getElementById('conv-res-lbl').textContent = lbl;
+  document.getElementById('conv-res-val').textContent = toFraction(decIn);
+  document.getElementById('conv-res-sub').textContent = sub;
+}
+
+// ═══════════════════════════ BOARD FEET ═══════════════════════════
+
+function calcBF() {
+  const thickVal  = document.querySelector('input[name="thick"]:checked').value;
+  const customRow = document.getElementById('thick-custom-row');
+  let thickness;
+
+  if (thickVal === 'custom') {
+    customRow.style.display = 'block';
+    thickness = parseFloat(document.getElementById('thick-custom').value);
+  } else {
+    customRow.style.display = 'none';
+    thickness = parseFloat(thickVal);
+  }
+
+  const width  = parseFloat(document.getElementById('bf-width').value);
+  const length = parseFloat(document.getElementById('bf-length').value);
+  const pieces = Math.max(1, parseInt(document.getElementById('bf-pieces').value) || 1);
+  const price  = parseFloat(document.getElementById('bf-price').value);
+  const bfArea = document.getElementById('bf-results');
+
+  if (!thickness || !width || !length || thickness <= 0 || width <= 0 || length <= 0) {
+    bfArea.style.display = 'none';
+    return;
+  }
+  bfArea.style.display = 'block';
+
+  const bfPer   = (thickness * width * length) / 12;
+  const bfTotal = bfPer * pieces;
+
+  document.getElementById('bf-total').textContent     = bfTotal.toFixed(2) + ' BF';
+  document.getElementById('bf-sub').textContent       = `${pieces} pc × ${bfPer.toFixed(2)} BF/pc`;
+  document.getElementById('bf-per-piece').textContent = bfPer.toFixed(2) + ' BF';
+  document.getElementById('bf-pieces-out').textContent = pieces;
+
+  const costRow = document.getElementById('bf-cost-row');
+  if (price > 0) {
+    costRow.style.display = 'block';
+    document.getElementById('bf-cost').textContent = '$' + (bfTotal * price).toFixed(2);
+  } else {
+    costRow.style.display = 'none';
+  }
+}
+
+// Init board feet on load
+calcBF();
 </script>
 </body>
 </html>
