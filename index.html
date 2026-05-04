@@ -195,12 +195,8 @@
   .delta-neg { color: var(--amber); font-weight: 600; }
   .delta-zero { color: var(--text-muted); }
 
-  /* Diverging bar */
-  .divbar { display: flex; height: 7px; width: 64px; }
-  .divbar-neg { width: 50%; display: flex; justify-content: flex-end; align-items: center; border-right: 1px solid var(--cream-dark); }
-  .divbar-pos { width: 50%; display: flex; align-items: center; }
-  .divbar-neg-fill { height: 100%; background: var(--amber); border-radius: 3px 0 0 3px; }
-  .divbar-pos-fill { height: 100%; background: var(--green); border-radius: 0 3px 3px 0; }
+  .bar-wrap { height: 7px; background: var(--cream-dark); border-radius: 3px; overflow: hidden; }
+  .bar-fill  { height: 100%; background: var(--brown-light); border-radius: 3px; }
 
   /* ── Fractions tab ── */
   .unit-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
@@ -443,42 +439,58 @@
 
     <label>Board Width (inches)</label>
     <input type="number" id="width" value="6" min="0.25" step="0.25" oninput="calculate()">
+
+    <label>Month Measured / Cut</label>
+    <div class="select-wrap">
+      <select id="ref-month" onchange="calculate()">
+        <option value="0">January (EMC 13.1%)</option>
+        <option value="1">February (EMC 12.7%)</option>
+        <option value="2">March (EMC 12.7%)</option>
+        <option value="3">April (EMC 12.1%)</option>
+        <option value="4">May (EMC 12.6%)</option>
+        <option value="5">June (EMC 13.0%)</option>
+        <option value="6">July (EMC 13.0%)</option>
+        <option value="7">August (EMC 13.4%)</option>
+        <option value="8">September (EMC 13.9%)</option>
+        <option value="9">October (EMC 13.8%)</option>
+        <option value="10">November (EMC 14.0%)</option>
+        <option value="11">December (EMC 13.5%)</option>
+      </select>
+    </div>
   </div>
 
   <div id="results-area" style="display:none">
     <div class="result-box">
-      <div class="lbl">Annual Movement Range</div>
+      <div class="lbl">Annual Width Range</div>
       <div class="val" id="res-range">—</div>
       <div class="sub" id="res-range-sub"></div>
     </div>
 
     <div class="result-row">
       <div class="result-mini">
-        <div class="lbl">Driest Month</div>
+        <div class="lbl">Narrowest</div>
         <div class="val" id="res-min">—</div>
       </div>
       <div class="result-mini">
-        <div class="lbl">Wettest Month</div>
+        <div class="lbl">Widest</div>
         <div class="val" id="res-max">—</div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Movement by Month</h2>
+      <h2>Board Width by Month</h2>
       <table class="monthly">
         <thead>
           <tr>
             <th>Month</th>
             <th>EMC %</th>
-            <th>Δ Width vs. Mean</th>
-            <th style="text-align:center">← dry · wet →</th>
+            <th>Board Width</th>
+            <th>Dry → Wet</th>
           </tr>
         </thead>
         <tbody id="monthly-body"></tbody>
       </table>
-      <p style="font-size:0.67rem;color:var(--text-muted);margin-top:10px">
-        Δ Width relative to annual mean EMC (13.1%). <span style="color:var(--green);font-weight:600">Green</span> = expanded (wetter than avg). <span style="color:var(--amber);font-weight:600">Amber</span> = contracted (drier than avg).
-      </p>
+      <p style="font-size:0.67rem;color:var(--text-muted);margin-top:10px" id="monthly-note"></p>
     </div>
   </div>
 
@@ -681,55 +693,43 @@ function getCoeff() {
 }
 
 function calculate() {
-  const C     = getCoeff();
-  const width = parseFloat(document.getElementById('width').value);
-  const area  = document.getElementById('results-area');
+  const C        = getCoeff();
+  const width    = parseFloat(document.getElementById('width').value);
+  const refMonth = parseInt(document.getElementById('ref-month').value);
+  const area     = document.getElementById('results-area');
   if (!C || !width || width <= 0) { area.style.display = 'none'; return; }
   area.style.display = 'block';
 
-  const minEMC = Math.min(...EMC), maxEMC = Math.max(...EMC);
-  const minIdx = EMC.indexOf(minEMC), maxIdx = EMC.indexOf(maxEMC);
-  const totalMove = C * width * (maxEMC - minEMC);
+  const refEMC = EMC[refMonth];
+  const widths = EMC.map(emc => width + C * width * (emc - refEMC));
+  const minW   = Math.min(...widths);
+  const maxW   = Math.max(...widths);
+  const minIdx = widths.indexOf(minW);
+  const maxIdx = widths.indexOf(maxW);
+  const totalMove = maxW - minW;
 
-  document.getElementById('res-range').textContent     = toFraction(totalMove);
+  document.getElementById('res-range').textContent =
+    `${toFraction(minW)} – ${toFraction(maxW)}`;
   document.getElementById('res-range-sub').textContent =
-    `${MONTHS[minIdx]} (${minEMC}%) → ${MONTHS[maxIdx]} (${maxEMC}%) · ${totalMove.toFixed(3)}"`;
-  document.getElementById('res-min').textContent = `${MONTHS[minIdx]}, ${minEMC}%`;
-  document.getElementById('res-max').textContent = `${MONTHS[maxIdx]}, ${maxEMC}%`;
-
-  const maxAbsDev = Math.max(...EMC.map(e => Math.abs(e - EMC_MEAN)));
+    `Total movement: ${toFraction(totalMove)} (${totalMove.toFixed(3)}”)`;
+  document.getElementById('res-min').textContent = `${toFraction(minW)} (${MONTHS[minIdx]})`;
+  document.getElementById('res-max').textContent = `${toFraction(maxW)} (${MONTHS[maxIdx]})`;
+  document.getElementById('monthly-note').textContent =
+    `Reference: board measured in ${MONTHS[refMonth]} at EMC ${refEMC}%. Bar shows position within annual range.`;
 
   const tbody = document.getElementById('monthly-body');
   tbody.innerHTML = '';
-  EMC.forEach((emc, i) => {
-    const dev    = emc - EMC_MEAN;
-    const deltaW = C * width * dev;
-    const isPos  = deltaW >  0.0005;
-    const isNeg  = deltaW < -0.0005;
-    const cls    = isPos ? 'delta-pos' : isNeg ? 'delta-neg' : 'delta-zero';
-
-    let fracStr;
-    if (!isPos && !isNeg) {
-      fracStr = `<span class="delta-zero">≈ 0</span>`;
-    } else {
-      const sign = isPos ? '+' : '−';
-      fracStr = `<span class="${cls}">${sign}${toFraction(Math.abs(deltaW))}</span>
-                 <span style="font-size:0.7rem;color:var(--text-muted);white-space:nowrap">(${deltaW>=0?'+':''}${deltaW.toFixed(3)}")</span>`;
-    }
-
-    const pctNeg = isNeg ? (Math.abs(dev) / maxAbsDev) * 100 : 0;
-    const pctPos = isPos ? (dev / maxAbsDev) * 100 : 0;
-
-    const tr = document.createElement('tr');
-    if (i === maxIdx) tr.style.fontWeight = '700';
+  widths.forEach((w, i) => {
+    const pct = totalMove > 0 ? ((w - minW) / totalMove) * 100 : 0;
+    const tr  = document.createElement('tr');
+    if (i === refMonth) tr.style.fontWeight = '700';
     tr.innerHTML = `
-      <td>${MONTHS[i]}</td>
-      <td>${emc}%</td>
-      <td>${fracStr}</td>
+      <td>${MONTHS[i]}${i === refMonth ? ' ◄' : ''}</td>
+      <td>${EMC[i]}%</td>
+      <td>${toFraction(w)} <span style="font-size:0.7rem;color:var(--text-muted)">(${w.toFixed(4)}”)</span></td>
       <td>
-        <div class="divbar">
-          <div class="divbar-neg"><div class="divbar-neg-fill" style="width:${pctNeg}%"></div></div>
-          <div class="divbar-pos"><div class="divbar-pos-fill" style="width:${pctPos}%"></div></div>
+        <div class="bar-wrap" style="width:64px">
+          <div class="bar-fill" style="width:${pct}%"></div>
         </div>
       </td>`;
     tbody.appendChild(tr);
